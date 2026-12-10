@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Eco-Huella: plataforma universitaria de movilidad sostenible, recomendaciones eco-económicas y gestión verificada de hábitos.">
+  <title>Eco-Huella | Movilidad y Hábitos Sostenibles Universitarios</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Encabezado compartido entre las tres páginas -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+          </svg>
+        </span>
+        <div>
+          <span class="brand-name">Eco-Huella</span>
+          <span class="brand-tagline">Comunidad Universitaria Sostenible</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación principal de Eco-Huella">
+        <div class="nav-tablist" role="tablist" aria-label="Secciones de la plataforma">
+          <button
+            type="button"
+            role="tab"
+            id="tab-transporte"
+            class="nav-tab active"
+            aria-selected="true"
+            aria-controls="panel-transporte"
+            data-target="transporte">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="5.5" cy="17.5" r="3.5"></circle>
+              <circle cx="18.5" cy="17.5" r="3.5"></circle>
+              <path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"></path>
+            </svg>
+            <span>Transporte</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            id="tab-recomendamos"
+            class="nav-tab"
+            aria-selected="false"
+            aria-controls="panel-recomendamos"
+            data-target="recomendamos">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>Te recomendamos</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            id="tab-habitos"
+            class="nav-tab"
+            aria-selected="false"
+            aria-controls="panel-habitos"
+            data-target="habitos">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span>Maneja tus hábitos</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Notificaciones de estado del sistema -->
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content" class="container main-container">
+
+    <!-- =====================================================================
+         PÁGINA 1: TRANSPORTE
+         ===================================================================== -->
+    <section id="panel-transporte" class="segment-panel active" role="tabpanel" aria-labelledby="tab-transporte">
+      <div class="page-intro">
+        <div>
+          <span class="segment-pill">Integrantes Universitarios • Movilidad</span>
+          <h1>Gestión de Transporte y Huella Semanal</h1>
+          <p>Registra tus traslados hacia el campus, ubica estacionamientos disponibles con vista previa IA y consulta rutas óptimas según tu tiempo.</p>
+        </div>
+      </div>
+
+      <!-- TARJETA INICIAL (T1): Resumen semanal de huella de carbono según transporte + Tarjeta interna para añadir transporte -->
+      <section class="panel-card t1-card" aria-labelledby="t1-resumen-titulo">
+        <div class="t1-layout">
+          <!-- Columna de resumen semanal -->
+          <div class="t1-summary">
+            <div class="section-header-inline">
+              <div>
+                <h2 id="t1-resumen-titulo" class="section-title">Resumen semanal de huella de carbono según transporte</h2>
+                <p class="section-subtitle">Emisiones acumuladas de lunes a domingo en tus desplazamientos universitarios.</p>
+              </div>
+              <span class="eco-metric-badge">
+                <strong id="total-co2-semana">8.4</strong> kg CO₂eq
+              </span>
+            </div>
+
+            <div id="transport-breakdown-list" class="breakdown-list" aria-live="polite"></div>
+
+            <div class="summary-footer-note">
+              <span id="co2-comparison-text">🌱 Estás <strong>38% por debajo</strong> del promedio semanal universitario (13.5 kg CO₂eq).</span>
+            </div>
+          </div>
+
+          <!-- Tarjeta interna para añadir transporte usado -->
+          <div class="inner-add-card">
+            <h3 class="inner-card-title">
+              <span aria-hidden="true">➕</span> Añadir transporte usado
+            </h3>
+            <p class="inner-card-desc">Registra un viaje realizado hoy para recalcular tu huella semanal.</p>
+
+            <form id="add-transport-form" class="compact-form" novalidate>
+              <div class="form-group">
+                <label for="trans-tipo">Medio de transporte</label>
+                <select id="trans-tipo" required>
+                  <option value="Bicicleta / Scooter">Bicicleta / Scooter (0.00 kg CO₂/km)</option>
+                  <option value="Caminata">Caminata (0.00 kg CO₂/km)</option>
+                  <option value="Bus Universitario">Bus Universitario (0.04 kg CO₂/km)</option>
+                  <option value="Metro / Corredor">Metro / Corredor (0.05 kg CO₂/km)</option>
+                  <option value="Auto Compartido">Auto Compartido (0.09 kg CO₂/km)</option>
+                  <option value="Auto Particular">Auto Particular (0.19 kg CO₂/km)</option>
+                </select>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="trans-km">Distancia (km)</label>
+                  <input type="number" id="trans-km" min="0.5" max="120" step="0.5" value="6" required>
+                </div>
+                <div class="form-group">
+                  <label for="trans-dia">Día</label>
+                  <select id="trans-dia">
+                    <option value="Lunes">Lunes</option>
+                    <option value="Martes">Martes</option>
+                    <option value="Miércoles">Miércoles</option>
+                    <option value="Jueves" selected>Jueves</option>
+                    <option value="Viernes">Viernes</option>
+                    <option value="Sábado">Sábado</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="transport-form-error" class="form-error" hidden></div>
+
+              <button type="submit" class="btn btn-primary btn-full">
+                Registrar transporte usado
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEBAJO IZQUIERDA DE T1: Buscar estacionamientos + DEBAJO: Chatbot recomendador -->
+      <div class="transport-lower-grid">
+        <!-- Tarjeta izquierda: Buscar estacionamientos con filtros e imagen IA -->
+        <section class="panel-card parking-card" aria-labelledby="parking-titulo">
+          <div class="section-header-inline">
+            <div>
+              <h2 id="parking-titulo" class="section-title">Buscar estacionamientos en campus</h2>
+              <p class="section-subtitle">Filtra por precio, ubicación y disponibilidad alta en tiempo real.</p>
+            </div>
+            <button type="button" id="parking-reset-btn" class="btn btn-ghost btn-sm">Restablecer</button>
+          </div>
+
+          <form id="parking-filter-form" class="filter-grid-3" onsubmit="return false;">
+            <div class="form-group">
+              <label for="park-precio">Precios</label>
+              <select id="park-precio">
+                <option value="todos">Todos los precios</option>
+                <option value="Gratis">Gratis (Comunidad U.)</option>
+                <option value="Económico">Económico (S/ 1.00 - S/ 3.00)</option>
+                <option value="Estándar">Tarifa Estándar (S/ 5.00)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="park-ubicacion">Ubicación</label>
+              <select id="park-ubicacion">
+                <option value="todas">Todas las ubicaciones</option>
+                <option value="Campus Central">Campus Central</option>
+                <option value="Puerta Norte">Puerta Norte</option>
+                <option value="Facultad de Ingeniería">Facultad de Ingeniería</option>
+                <option value="Biblioteca General">Biblioteca General</option>
+              </select>
+            </div>
+
+            <div class="form-group checkbox-group">
+              <label class="checkbox-pill" for="park-disp-alta">
+                <input type="checkbox" id="park-disp-alta" checked>
+                <span>Solo disponibilidad alta</span>
+              </label>
+            </div>
+          </form>
+
+          <p id="parking-count" class="results-counter" aria-live="polite">Mostrando 3 estacionamientos</p>
+          <div id="parking-results" class="parking-list"></div>
+        </section>
+
+        <!-- Debajo: Chatbot que recomienda transporte según tu tiempo -->
+        <section class="panel-card chatbot-card" aria-labelledby="chatbot-titulo">
+          <div class="section-header-inline">
+            <div>
+              <span class="sky-badge">Asistente IA de Movilidad</span>
+              <h2 id="chatbot-titulo" class="section-title">Chatbot: Transporte recomendado según tu tiempo</h2>
+              <p class="section-subtitle">Indica cuántos minutos tienes disponibles para llegar a clase y genera tu ruta ecológica.</p>
+            </div>
+          </div>
+
+          <div class="chatbot-split">
+            <!-- Izquierda: Espacio de estructura y botón de enviar -->
+            <div class="chatbot-input-pane">
+              <label for="chat-tiempo" class="field-label-sm">Tiempo disponible (minutos)</label>
+              <div class="time-chips" role="group" aria-label="Selección rápida de tiempo">
+                <button type="button" class="chip-btn" data-mins="15">15 min</button>
+                <button type="button" class="chip-btn active" data-mins="30">30 min</button>
+                <button type="button" class="chip-btn" data-mins="50">50 min</button>
+              </div>
+              <input type="number" id="chat-tiempo" min="5" max="180" value="30" aria-label="Minutos disponibles">
+
+              <label for="chat-estructura" class="field-label-sm" style="margin-top: 10px;">
+                Estructura de tu consulta (Origen, destino o condición)
+              </label>
+              <textarea
+                id="chat-estructura"
+                rows="3"
+                placeholder="Ej. Salgo desde Av. Universitaria hacia Pabellón de Ciencias con mochila pesada...">Salgo desde Estación Central hacia Campus Principal y tengo 30 minutos antes de mi clase.</textarea>
+
+              <button type="button" id="chat-enviar-btn" class="btn btn-primary btn-full" style="margin-top: 10px;">
+                Enviar consulta
+              </button>
+            </div>
+
+            <!-- Derecha: Respuesta y botón de generar ruta -->
+            <div class="chatbot-output-pane" aria-live="polite">
+              <div class="chat-bubble-header">
+                <strong>Respuesta del Asistente Eco-Huella</strong>
+                <span class="status-pill-sky">Listo</span>
+              </div>
+              <div id="chat-respuesta-texto" class="chat-response-box">
+                Con <strong>30 minutos</strong> disponibles desde Estación Central, te recomiendo combinar <strong>Corredor Troncal + Bicicleta Pública Universitaria</strong>. Reducirás un <strong>78% de emisiones</strong> frente al auto particular y llegarás 6 minutos antes.
+              </div>
+
+              <button type="button" id="chat-generar-ruta-btn" class="btn btn-sky btn-full">
+                Generar ruta detallada
+              </button>
+
+              <div id="chat-ruta-detalle" class="route-steps-box" hidden></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PÁGINA 2: TE RECOMENDAMOS
+         ===================================================================== -->
+    <section id="panel-recomendamos" class="segment-panel" role="tabpanel" aria-labelledby="tab-recomendamos" hidden>
+      <div class="page-intro">
+        <div>
+          <span class="segment-pill">Integrantes Universitarios • Recomendaciones Inteligentes</span>
+          <h1>Te recomendamos: Sostenibilidad a tu medida</h1>
+          <p>Explora hábitos universitarios en tendencia, recomendaciones adaptadas a tu economía estudiantil y alternativas de desarrollo sostenible.</p>
+        </div>
+      </div>
+
+      <!-- Layout con columna de 2 tarjetas a la izquierda (T1 y T2) + columna principal de alternativas -->
+      <div class="recommend-layout">
+        <!-- COLUMNA DE 2 TARJETAS A LA IZQUIERDA -->
+        <div class="left-two-cards-col">
+          <!-- T1 (Arriba izquierda): Hábitos en tendencia (SOLO TÍTULO) -->
+          <section class="panel-card trending-card" aria-labelledby="t1-tendencias-titulo">
+            <div class="card-badge-row">
+              <span class="sky-badge">Top Comunidad</span>
+            </div>
+            <h2 id="t1-tendencias-titulo" class="section-title">Hábitos en tendencia</h2>
+            <ul class="trends-title-only-list">
+              <li>Uso de botella térmica recargable en campus</li>
+              <li>Viajes compartidos entre compañeros de facultad</li>
+              <li>Apuntes digitales y cero impresiones innecesarias</li>
+              <li>Movilidad en bicicleta los martes y jueves</li>
+              <li>Consumo de menú universitario con envase propio</li>
+            </ul>
+          </section>
+
+          <!-- T2 (Debajo izquierda): Recomendaciones ajustadas según su economía -->
+          <section class="panel-card economy-card" aria-labelledby="t2-economia-titulo">
+            <span class="green-badge">Ajuste Presupuestal</span>
+            <h2 id="t2-economia-titulo" class="section-title">Recomendaciones según tu economía</h2>
+            <p class="section-subtitle">Selecciona tu presupuesto semanal disponible para priorizar acciones que ahorran dinero.</p>
+
+            <div class="form-group" style="margin-bottom: 12px;">
+              <label for="eco-presupuesto-select">Nivel de presupuesto estudiantil</label>
+              <select id="eco-presupuesto-select">
+                <option value="bajo">Presupuesto Ajustado (S/ 0 - S/ 30 semanales)</option>
+                <option value="moderado">Presupuesto Moderado (S/ 31 - S/ 80 semanales)</option>
+                <option value="inversion">Inversión Sostenible (+S/ 80 con retorno)</option>
+              </select>
+            </div>
+
+            <div id="economy-recommendations-list" class="economy-list" aria-live="polite"></div>
+          </section>
+        </div>
+
+        <!-- COLUMNA DERECHA: Alternativas de desarrollo sostenible recomendables para el usuario -->
+        <section class="panel-card sustainable-alt-section" aria-labelledby="alt-sostenible-titulo">
+          <div class="section-header-inline">
+            <div>
+              <h2 id="alt-sostenible-titulo" class="section-title">Alternativas de desarrollo sostenible recomendables para ti</h2>
+              <p class="section-subtitle">Acciones alineadas con los Objetivos de Desarrollo Sostenible (ODS) y tu rutina académica.</p>
+            </div>
+          </div>
+
+          <div id="sustainable-alternatives-grid" class="alternatives-grid"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PÁGINA 3: MANEJA TUS HÁBITOS
+         ===================================================================== -->
+    <section id="panel-habitos" class="segment-panel" role="tabpanel" aria-labelledby="tab-habitos" hidden>
+      <div class="page-intro">
+        <div>
+          <span class="segment-pill">Integrantes Universitarios • Seguimiento y Verificación</span>
+          <h1>Maneja tus hábitos sostenibles</h1>
+          <p>Administra tus compromisos ecológicos semanales, valida evidencias con los tres estados de verificación y mide tu impacto universitario.</p>
+        </div>
+      </div>
+
+      <!-- Indicadores de estados de verificación -->
+      <div class="verification-summary-bar" aria-label="Resumen de estados de verificación">
+        <div class="verif-stat-card">
+          <span class="status-badge status-pendiente">⏳ Pendiente de verificación</span>
+          <strong id="count-pendiente" class="verif-num">2</strong>
+          <span class="verif-desc">Hábitos por registrar evidencia</span>
+        </div>
+        <div class="verif-stat-card">
+          <span class="status-badge status-revision">🔍 En revisión</span>
+          <strong id="count-revision" class="verif-num">1</strong>
+          <span class="verif-desc">Validación con eco-puntos en curso</span>
+        </div>
+        <div class="verif-stat-card">
+          <span class="status-badge status-verificado">✅ Verificado</span>
+          <strong id="count-verificado" class="verif-num">2</strong>
+          <span class="verif-desc">Hábitos validados exitosamente</span>
+        </div>
+      </div>
+
+      <div class="habits-layout">
+        <!-- Formulario para crear nuevo hábito -->
+        <section class="panel-card" aria-labelledby="nuevo-habito-titulo">
+          <h2 id="nuevo-habito-titulo" class="section-title">Registrar nuevo hábito sostenible</h2>
+          <p class="section-subtitle">Añade una meta semanal para someterla a verificación.</p>
+
+          <form id="new-habit-form" class="compact-form" novalidate>
+            <div class="form-group">
+              <label for="hab-nombre">Nombre del hábito</label>
+              <input type="text" id="hab-nombre" placeholder="Ej. Venir en bicicleta 3 veces por semana" required>
+            </div>
+
+            <div class="form-group">
+              <label for="hab-categoria">Eje de desarrollo sostenible</label>
+              <select id="hab-categoria">
+                <option value="Movilidad Limpia (ODS 11)">Movilidad Limpia (ODS 11)</option>
+                <option value="Consumo Responsable (ODS 12)">Consumo Responsable (ODS 12)</option>
+                <option value="Acción por el Clima (ODS 13)">Acción por el Clima (ODS 13)</option>
+                <option value="Energía Asequible (ODS 7)">Energía Asequible (ODS 7)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="hab-ahorro">Impacto semanal estimado</label>
+              <select id="hab-ahorro">
+                <option value="1.8 kg CO₂eq y S/ 12 ahorrados">1.8 kg CO₂eq y S/ 12 ahorrados</option>
+                <option value="2.5 kg CO₂eq y S/ 18 ahorrados">2.5 kg CO₂eq y S/ 18 ahorrados</option>
+                <option value="0.9 kg CO₂eq y S/ 8 ahorrados">0.9 kg CO₂eq y S/ 8 ahorrados</option>
+              </select>
+            </div>
+
+            <div id="habit-form-error" class="form-error" hidden></div>
+
+            <button type="submit" class="btn btn-primary btn-full">Añadir hábito a mi lista</button>
+          </form>
+        </section>
+
+        <!-- Lista de hábitos con los 3 estados de verificación -->
+        <section class="panel-card" aria-labelledby="lista-habitos-titulo">
+          <div class="section-header-inline wrap-mobile">
+            <div>
+              <h2 id="lista-habitos-titulo" class="section-title">Mis hábitos y estados de verificación</h2>
+              <p class="section-subtitle">Gestiona el avance desde <strong>Pendiente</strong> hasta <strong>Verificado</strong>.</p>
+            </div>
+            <div class="form-group" style="min-width: 190px;">
+              <label for="hab-filtro-estado" class="sr-only">Filtrar por estado</label>
+              <select id="hab-filtro-estado" aria-label="Filtrar hábitos por estado de verificación">
+                <option value="todos">Todos los estados</option>
+                <option value="Pendiente">Pendiente de verificación</option>
+                <option value="En revisión">En revisión</option>
+                <option value="Verificado">Verificado</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="habits-tracking-list" class="habits-list"></div>
+        </section>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Eco-Huella</strong> — Plataforma Universitaria de Movilidad y Desarrollo Sostenible.</p>
+      <p class="footer-note">Diseño centrado en el estudiante • Paleta Blanco, Verde y Celeste.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
